@@ -29,7 +29,7 @@ It is a student calendar that can curate schedules and pull live information abo
 ### Backend
 - MySQL
 - MySQL Workbench
-- Java (FastAPI)
+- Python (FastAPI)
 
 
 ---
