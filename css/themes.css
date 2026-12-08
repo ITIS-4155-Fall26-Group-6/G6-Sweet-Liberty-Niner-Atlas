@@ -1,0 +1,147 @@
+/* =========================================================
+   NINER ATLAS GLOBAL THEME
+   ========================================================= */
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0e1116;
+
+  --surface: #11151b;
+  --surface-secondary: #0f1318;
+
+  --calendar-background: #11151b;
+  --calendar-cell: #0f1318;
+  --calendar-hover: #141a21;
+
+  --border: rgba(255, 255, 255, 0.07);
+
+  --text-primary: #eceff3;
+  --text-secondary: #9aa3ad;
+  --text-muted: #5f6871;
+
+  --header-background: rgba(14, 17, 22, 0.95);
+
+  --toggle-background: #0a0e13;
+
+  --scroll-thumb: #303840;
+  --scroll-thumb-hover: #414a54;
+
+  --niner-green: #005035;
+  --niner-green-hover: #006b47;
+
+  --niner-light-green: #78be20;
+
+  --niner-gold: #a49665;
+
+  /* Validation error banner (forms) */
+  --error: #ff6b6b;
+  --error-background: rgba(255, 107, 107, 0.12);
+
+  /* Landing Page */
+
+  --landing-overlay: rgba(0, 0, 0, 0.58);
+
+  --landing-text: #ffffff;
+
+  --landing-subtitle: #eeeeee;
+
+  /* Resource Page */
+  --searchbar-color: #ffffff;
+  --resource-card: #141a21;
+  --resources-outer-box: #ffffff;
+  --resource-icon-color: #005035;
+  --resource-card-hover: rgba(0, 80, 53, 0.3);
+
+  /* Calendar Page */
+  --input-field-color: rgb(59, 59, 59, 1);
+
+  /* Map Page */
+  --event-card: #141a21;
+}
+
+/* =========================================================
+   LIGHT MODE
+   ========================================================= */
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f4f5f3;
+
+  --surface: #ffffff;
+  --surface-secondary: #f7f8f6;
+
+  --calendar-background: #ffffff;
+  --calendar-cell: #ffffff;
+  --calendar-hover: #f2f4f2;
+
+  --border: rgba(20, 30, 25, 0.11);
+
+  --text-primary: #202522;
+  --text-secondary: #626c66;
+  --text-muted: #969d99;
+
+  --header-background: rgba(255, 255, 255, 0.95);
+
+  --toggle-background: #edf0ed;
+
+  --scroll-thumb: #c0c6c2;
+  --scroll-thumb-hover: #a4aca7;
+
+  --niner-green: #005035;
+  --niner-green-hover: #006b47;
+
+  --niner-light-green: #66a629;
+
+  --niner-gold: #a49665;
+
+  /* Validation error banner (forms) */
+  --error: #c53030;
+  --error-background: rgba(197, 48, 48, 0.08);
+
+  /* Landing Page */
+  --landing-overlay: rgba(0, 0, 0, 0.58);
+
+  --landing-text: #ffffff;
+
+  --landing-subtitle: #eeeeee;
+
+  /* Resource Page */
+  --searchbar-color: #000000;
+  --resource-card: #e2e9dc;
+  --resources-outer-box: #000000;
+  --resource-icon-color: #005035;
+  --resource-card-hover: rgba(0, 0, 0, 0.3);
+
+  /* Calendar Page */
+  --input-field-color: #ffffff;
+
+  /* Map Page */
+  --event-card: #ffffff;
+}
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+
+  color: var(--text-primary);
+}
+
+html,
+body {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

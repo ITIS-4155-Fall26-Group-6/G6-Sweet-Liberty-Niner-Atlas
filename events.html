@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Niner Atlas - Events</title>
+
+    <!-- Load saved theme before page renders -->
+    <script>
+        (() => {
+
+            const savedTheme =
+                localStorage.getItem("niner-atlas-theme");
+
+            const systemTheme =
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || systemTheme
+            );
+
+        })();
+    </script>
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="css/themes.css">
+
+    <!-- Events Page Styles -->
+    <link rel="stylesheet" href="css/events.css">
+
+    <!-- Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <!-- Shared Navigation -->
+    <t-header></t-header>
+
+    <main class="events-page">
+        <div class="events-page__content">
+            <header class="events-page__header">
+                <h1>Events</h1>
+                <p>Upcoming events and important dates at UNC Charlotte.</p>
+            </header>
+
+            <section class="events-panel" aria-labelledby="upcoming-events-title">
+                <div class="events-panel__header">
+                    <h2 id="upcoming-events-title">Upcoming Events</h2>
+                    <div class="events-panel__controls">
+                        <span class="events-panel__status" id="events-count" aria-live="polite"></span>
+                        <button class="events-panel__restore" id="show-hidden-events" type="button" hidden></button>
+                    </div>
+                </div>
+
+                <div class="events-filters" role="group" aria-label="Filter events">
+                    <label class="events-filter" for="experience-filter">
+                        <span>Experience</span>
+                        <select id="experience-filter">
+                            <option value="">All experiences</option>
+                        </select>
+                    </label>
+
+                    <label class="events-filter" for="event-type-filter">
+                        <span>Event type</span>
+                        <select id="event-type-filter">
+                            <option value="">All event types</option>
+                        </select>
+                    </label>
+
+                    <button class="events-filters__clear" id="clear-event-filters" type="button" hidden>
+                        Clear filters
+                    </button>
+                </div>
+
+                <div id="loading" class="events-state" role="status">
+                    <span class="events-loader" aria-hidden="true"></span>
+                    <p>Loading events&hellip;</p>
+                </div>
+
+                <div id="events-container" class="events-grid"></div>
+            </section>
+        </div>
+    </main>
+
+
+    <!-- Shared Header Component -->
+    <script src="js/auth.js"></script>
+    <script src="js/t-header.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/events.js"></script>
+
+   
+
+</body>
+
+</html>

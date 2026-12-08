@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niner Atlas - Campus Resources</title>
+
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("niner-atlas-theme");
+            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", savedTheme || systemTheme);
+        })();
+    </script>
+
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/resources.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <t-header></t-header>
+
+    <main class="resource-page">
+        <div class="resource-shell">
+            <h1 class="title">UNCC Resources</h1>
+            <p class="subtitle">Find help for your college journey!</p>
+            <p id="divider"></p>
+
+            <div class="searchbar">
+                <input class="searchbar-field" id="searchbar" type="text" placeholder="Search for campus resources...">
+                <div class="submit"><img class="search-icon" src="images/resource-images/search 1.svg"></div>
+            </div>
+
+            <section class="browse-section" aria-labelledby="browse-title">
+                <div class="browse-toolbar">
+                    <ul class="filter-list" aria-label="Filter resources by category">
+                        <li><button class="filter-button" type="button" data-filter="all"
+                                aria-pressed="true">All</button></li>
+                        <li><button class="filter-button" type="button" data-filter="academic-support"
+                                aria-pressed="false">Academic Support</button></li>
+                        <li><button class="filter-button" type="button" data-filter="health-wellness"
+                                aria-pressed="false">Health &amp; Wellness</button></li>
+                        <li><button class="filter-button" type="button" data-filter="basic-needs"
+                                aria-pressed="false">Basic Needs</button></li>
+                        <li><button class="filter-button" type="button" data-filter="financial-support"
+                                aria-pressed="false">Financial Support</button></li>
+                        <li><button class="filter-button" type="button" data-filter="student-life-support"
+                                aria-pressed="false">Student Life &amp; Support</button></li>
+                        <li><button class="filter-button" type="button" data-filter="favorites"
+                                aria-pressed="false">Favorites <span class="filter-button__count"
+                                    id="favorite-count">0</span></button></li>
+                    </ul>
+                </div>
+
+                <div class="resource-grid" id="resource-grid">
+                    <article class="resource-card" data-resource-id="writing-resources-center"
+                        data-category="academic-support"
+                        data-search="writing resources center academic tutoring essays papers brainstorming drafts">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/WRC-icon.png"
+                                    alt="Writing Resources Center logo"></div><button class="favorite-button"
+                                type="button" aria-pressed="false"
+                                aria-label="Add Writing Resources Center to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Academic Support</span>
+                        <h3>Writing Resources Center</h3>
+                        <p class="resource-card__description">Work one-on-one with a writing consultant from
+                            brainstorming through your final draft.</p>
+                        <a class="resource-card__link" href="https://wrc.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="basic-needs-services" data-category="basic-needs"
+                        data-search="basic needs services food housing transportation emergency support assistance">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/BNS-icon.png"
+                                    alt="Basic Needs Services logo"></div><button class="favorite-button" type="button"
+                                aria-pressed="false" aria-label="Add Basic Needs Services to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Basic Needs</span>
+                        <h3>Basic Needs Services</h3>
+                        <p class="resource-card__description">Find support for food, housing, transportation, and other
+                            essential student needs.</p>
+                        <a class="resource-card__link" href="https://basicneeds.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="adult-students-extended-services"
+                        data-category="student-life-support"
+                        data-search="adult students extended services oases returning readmitted nontraditional support">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/AS&S-icon.png"
+                                    alt="Adult Students and Extended Services logo"></div><button
+                                class="favorite-button" type="button" aria-pressed="false"
+                                aria-label="Add Adult Students and Extended Services to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Student Life &amp; Support</span>
+                        <h3>Adult Students &amp; Extended Services</h3>
+                        <p class="resource-card__description">Guidance and community for adult, returning, readmitted,
+                            and nontraditional students.</p>
+                        <a class="resource-card__link" href="https://oases.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="dean-of-students-office"
+                        data-category="student-life-support"
+                        data-search="dean of students office guidance advocacy college experience student concerns help">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/DoSO-icon.png"
+                                    alt="Dean of Students Office logo"></div><button class="favorite-button"
+                                type="button" aria-pressed="false"
+                                aria-label="Add Dean of Students Office to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Student Life &amp; Support</span>
+                        <h3>Dean of Students Office</h3>
+                        <p class="resource-card__description">Get guidance, advocacy, and help navigating challenges
+                            during your college experience.</p>
+                        <a class="resource-card__link" href="https://dso.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="counseling-psychological-services"
+                        data-category="health-wellness"
+                        data-search="counseling psychological services caps mental health therapy wellness crisis support">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/CAPS-icon.png"
+                                    alt="Counseling and Psychological Services logo"></div><button
+                                class="favorite-button" type="button" aria-pressed="false"
+                                aria-label="Add Counseling and Psychological Services to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Health &amp; Wellness</span>
+                        <h3>Counseling &amp; Psychological Services</h3>
+                        <p class="resource-card__description">Connect with Charlotte's mental health services,
+                            counseling, and wellness support.</p>
+                        <a class="resource-card__link" href="https://caps.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="division-of-student-affairs"
+                        data-category="student-life-support"
+                        data-search="division of student affairs involvement engagement belonging wellbeing campus life support">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/DoSA-icon.png"
+                                    alt="Division of Student Affairs logo"></div><button class="favorite-button"
+                                type="button" aria-pressed="false"
+                                aria-label="Add Division of Student Affairs to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Student Life &amp; Support</span>
+                        <h3>Division of Student Affairs</h3>
+                        <p class="resource-card__description">Explore programs for student engagement, belonging,
+                            well-being, and campus life.</p>
+                        <a class="resource-card__link" href="https://studentaffairs.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="niner-finances" data-category="financial-support"
+                        data-search="niner finances money budgeting financial goals education coaching support">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/NF-icon.png"
+                                    alt="Niner Finances logo"></div><button class="favorite-button" type="button"
+                                aria-pressed="false" aria-label="Add Niner Finances to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Financial Support</span>
+                        <h3>Niner Finances</h3>
+                        <p class="resource-card__description">Build money skills, create a budget, and get support
+                            reaching your financial goals.</p>
+                        <a class="resource-card__link" href="https://ninerfinances.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="student-health-center"
+                        data-category="health-wellness"
+                        data-search="student health center medical appointments immunizations pharmacy wellness healthcare">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/SHC-icon.png"
+                                    alt="Student Health Center logo"></div><button class="favorite-button" type="button"
+                                aria-pressed="false" aria-label="Add Student Health Center to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Health &amp; Wellness</span>
+                        <h3>Student Health Center</h3>
+                        <p class="resource-card__description">Access student healthcare information, services, and
+                            appointment scheduling.</p>
+                        <a class="resource-card__link" href="https://studenthealth.charlotte.edu" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="jamil-niner-student-pantry"
+                        data-category="basic-needs"
+                        data-search="jamil niner student pantry food fresh insecurity appointment">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/JNSP-icon.png"
+                                    alt="JN Student Pantry logo"></div><button class="favorite-button" type="button"
+                                aria-pressed="false" aria-label="Add Jamil Niner Student Pantry to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Basic Needs</span>
+                        <h3>Jamil Niner Student Pantry</h3>
+                        <p class="resource-card__description">The Jamil Niner Student Pantry provides free nutritious
+                            food
+                            and essential resources to support UNC Charlotte students and community members facing food
+                            insecurity.</p>
+                        <a class="resource-card__link" href="https://ninerpantry.charlotte.edu/" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+
+                    <article class="resource-card" data-resource-id="police-public-safety"
+                        data-category="student-life-support"
+                        data-search="police and public safety report safe help security service">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/PPS-icon.png"
+                                    alt="Police and Public Safety logo"></div>
+                            <button class="favorite-button" type="button" aria-pressed="false"
+                                aria-label="Add Police and Public Safety to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Student life & support</span>
+                        <h3>Police & Public Safety</h3>
+                        <p class="resource-card__description">UNC Charlotte Police and Public Safety provides campus
+                            security and law enforcement services through community-oriented policing and collaboration
+                            with local agencies.</p>
+                        <a class="resource-card__link" href="https://police.charlotte.edu/" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="housing-residence-life"
+                        data-category="student-life-support"
+                        data-search="housing and residence life campus living amenities apply rent tour">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/HRL-icon.png"
+                                    alt="Housing and Residence Life logo"></div>
+                            <button class="favorite-button" type="button" aria-pressed="false"
+                                aria-label="Add Housing and Residence Life to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Student life & support</span>
+                        <h3>Housing & Residence Life</h3>
+                        <p class="resource-card__description">UNC Charlotte Housing offers residence halls with
+                            amenities and welcoming communities that enhance the campus living experience.</p>
+                        <a class="resource-card__link" href="https://housing.charlotte.edu/" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+
+                    <article class="resource-card" data-resource-id="univeristy-center-academic-excellence"
+                        data-category="academic-support"
+                        data-search="university center for academic excellence ucae tutoring pal academic support">
+                        <div class="resource-card__top">
+                            <div class="resource-card__icon"><img src="images/resource-images/UCAE-icon.png"
+                                    alt="University Center for Academic Excellence logo"></div>
+                            <button class="favorite-button" type="button" aria-pressed="false"
+                                aria-label="Add University Center for Academic Excellence to favorites"><span
+                                    class="favorite-button__icon" aria-hidden="true">&hearts;</span></button>
+                        </div>
+                        <span class="resource-card__category">Academic support</span>
+                        <h3>University Center for Academic Excellence</h3>
+                        <p class="resource-card__description">UNC Charlotte’s University Center for Academic Excellence
+                            provides peer tutoring, peer-assisted learning, and academic support services to help
+                            students succeed in their courses.</p>
+                        <a class="resource-card__link" href="https://ucae.charlotte.edu/" target="_blank"
+                            rel="noopener noreferrer">Visit official site <span aria-hidden="true">&#8599;</span></a>
+                    </article>
+                </div>
+
+                <div class="empty-state" id="empty-state" hidden>
+                    <div class="empty-state__icon" aria-hidden="true">&#128269;</div>
+                    <h3 id="empty-state-title">No resources found</h3>
+                    <p id="empty-state-message">Try another search or clear your filters to see all resources.</p>
+                    <button id="clear-filters" type="button">Clear filters</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/t-header.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/resources.js"></script>
+
+</body>
+
+</html>

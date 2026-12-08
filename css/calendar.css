@@ -1,0 +1,667 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Resources-style page heading and centered shell. */
+.calendar-page {
+  width: min(1500px, 100%);
+  min-height: calc(100vh - 76px);
+  margin: 0 auto;
+  padding: 42px 20px 72px;
+}
+
+.calendar-page__header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.calendar-page__header p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.calendar-container {
+  min-width: 0;
+  padding: clamp(14px, 2.5vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+/* FullCalendar: use the same theme tokens as the resource cards. */
+#calendar {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--surface);
+  --fc-neutral-bg-color: var(--surface-secondary);
+  --fc-today-bg-color: rgba(0, 80, 53, 0.065);
+  --fc-event-bg-color: var(--niner-green);
+  --fc-event-border-color: var(--niner-green);
+  --fc-event-text-color: #ffffff;
+  --fc-button-text-color: var(--text-primary);
+  --fc-button-bg-color: var(--surface);
+  --fc-button-border-color: var(--border);
+  --fc-button-hover-bg-color: var(--surface-secondary);
+  --fc-button-hover-border-color: var(--niner-green);
+  --fc-button-active-bg-color: var(--niner-green);
+  --fc-button-active-border-color: var(--niner-green);
+  --fc-list-event-hover-bg-color: var(--calendar-hover);
+  color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+}
+
+/* The header resembles the Resources category filters and action buttons. */
+#calendar .fc-header-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  margin-bottom: 24px;
+}
+
+#calendar .fc-toolbar-chunk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#calendar .fc-toolbar-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.16rem, 2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+#calendar .fc-button-group {
+  display: inline-flex;
+  gap: 5px;
+}
+
+#calendar .fc-button-primary {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+/* FullCalendar's joined-button defaults otherwise override the pill shape. */
+#calendar .fc-button-group > .fc-button {
+  border-radius: 999px;
+}
+
+#calendar .fc-button-group > .fc-button:not(:first-child) {
+  margin-left: 0;
+}
+
+#calendar .fc-button-primary:not(:disabled):hover {
+  border-color: var(--niner-green);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+#calendar .fc-button-primary:not(:disabled).fc-button-active,
+#calendar .fc-button-primary:not(:disabled):active {
+  border-color: var(--niner-green);
+  background: var(--niner-green);
+  color: #fff;
+}
+
+#calendar .fc-button-primary:disabled {
+  opacity: 0.5;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+/* Create and import are the primary actions, like Resources' action buttons. */
+#calendar .fc-addEventButton-button {
+  border-color: var(--niner-green);
+  background: var(--niner-green);
+  color: #fff;
+  font-weight: 600;
+}
+
+#calendar .fc-addEventButton-button:not(:disabled):hover {
+  border-color: var(--niner-green-hover);
+  background: var(--niner-green-hover);
+  color: #fff;
+}
+
+#calendar .fc-importCalendarButton-button {
+  border-color: var(--niner-green);
+  color: var(--niner-green-hover);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] #calendar .fc-importCalendarButton-button {
+  color: #79d5b4;
+}
+
+/* Calendar grid, quiet day headers and subtle today highlight. */
+#calendar .fc-scrollgrid {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+#calendar .fc-scrollgrid-section > * {
+  border-color: var(--border);
+}
+
+#calendar .fc-col-header-cell {
+  padding: 9px 4px;
+  background: var(--surface-secondary);
+}
+
+#calendar .fc-col-header-cell-cushion {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#calendar .fc-daygrid-day {
+  background: var(--surface);
+  transition: background-color 0.16s ease;
+}
+
+#calendar .fc-daygrid-day:hover {
+  background: var(--calendar-hover);
+}
+
+#calendar .fc-daygrid-day.fc-day-today,
+#calendar .fc-timegrid-col.fc-day-today {
+  background: rgba(0, 80, 53, 0.065);
+}
+
+#calendar .fc-daygrid-day-frame {
+  min-height: 108px;
+}
+
+#calendar .fc-daygrid-day-top {
+  padding: 5px 6px 0;
+}
+
+#calendar .fc-daygrid-day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  font-size: 0.81rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#calendar .fc-day-today .fc-daygrid-day-number {
+  background: var(--niner-green);
+  color: #fff;
+  font-weight: 600;
+}
+
+#calendar .fc-day-other .fc-daygrid-day-number {
+  color: var(--text-muted);
+}
+
+#calendar .fc-daygrid-day-events {
+  margin: 2px 5px 5px;
+}
+
+#calendar .fc-daygrid-event,
+#calendar .fc-timegrid-event {
+  border-radius: 6px;
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+
+#calendar .fc-daygrid-block-event {
+  padding: 2px 4px;
+}
+
+#calendar .fc-daygrid-dot-event {
+  padding: 3px 4px;
+  color: var(--text-primary);
+}
+
+#calendar .fc-daygrid-dot-event:hover {
+  background: var(--calendar-hover);
+}
+
+#calendar .fc-daygrid-event-dot {
+  border-color: var(--niner-green);
+}
+
+#calendar .fc-event-title {
+  font-weight: 500;
+}
+
+#calendar .fc-daygrid-more-link,
+#calendar .fc-more-link {
+  color: var(--niner-green-hover);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] #calendar .fc-daygrid-more-link,
+html[data-theme="dark"] #calendar .fc-more-link {
+  color: #79d5b4;
+}
+
+#calendar .fc-timegrid-slot-label,
+#calendar .fc-timegrid-axis-cushion {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+#calendar .fc-timegrid-slot,
+#calendar .fc-timegrid-col,
+#calendar .fc-timegrid-axis {
+  border-color: var(--border);
+}
+
+#calendar .fc-timegrid-event {
+  padding: 2px 4px;
+}
+
+#calendar .fc-timegrid-now-indicator-line {
+  border-color: var(--niner-gold);
+}
+
+#calendar .fc-popover {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+#calendar .fc-popover-header {
+  padding: 10px 12px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+#calendar .fc-list-day-cushion {
+  background: var(--surface-secondary);
+}
+
+/* The existing event forms are kept intact; only their presentation changes. */
+.calendar-page dialog {
+  position: fixed;
+  inset: 0;
+  width: min(520px, calc(100% - 28px));
+  max-width: 520px;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+}
+
+.calendar-page dialog::backdrop {
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.calendar-page .modal-content,
+.calendar-page .event-content {
+  padding: 26px;
+}
+
+.calendar-page .modal-content > h2,
+.calendar-page .event-title {
+  margin: 0 0 20px;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.calendar-page #importCalendarModal .modal-content > p {
+  margin: -8px 0 18px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+#eventForm,
+#importCalendarForm {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#eventForm label,
+#importCalendarForm label {
+  margin-top: 9px;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+#eventForm input,
+#eventForm select,
+#eventForm textarea,
+#importCalendarForm input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+#eventForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#eventForm input::placeholder,
+#eventForm textarea::placeholder,
+#importCalendarForm input::placeholder {
+  color: var(--text-muted);
+}
+
+#importCalendarStatus {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#importCalendarStatus:empty {
+  display: none;
+}
+
+.calendar-page .form-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.calendar-page .submitBtn,
+.calendar-page .cancelBtn,
+.calendar-page #editEvent,
+.calendar-page #deleteEvent {
+  min-height: 40px;
+  margin: 0;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.calendar-page .submitBtn,
+.calendar-page #editEvent {
+  border: 1px solid var(--niner-green);
+  background: var(--niner-green);
+  color: #fff;
+}
+
+.calendar-page .submitBtn:hover,
+.calendar-page #editEvent:hover {
+  border-color: var(--niner-green-hover);
+  background: var(--niner-green-hover);
+}
+
+.calendar-page .cancelBtn,
+.calendar-page #deleteEvent {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.calendar-page .cancelBtn:hover {
+  border-color: var(--niner-green);
+  background: var(--surface-secondary);
+}
+
+.calendar-page #deleteEvent:hover {
+  border-color: #b23a3a;
+  background: rgba(178, 58, 58, 0.08);
+  color: #b23a3a;
+}
+
+.calendar-page .event-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calendar-page .event-title {
+  padding-right: 34px;
+  overflow-wrap: anywhere;
+}
+
+.calendar-page #closeWindow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calendar-page #closeWindow:hover {
+  border-color: var(--niner-green);
+  background: var(--surface-secondary);
+}
+
+#spacer {
+  display: none;
+}
+
+.calendar-page .event-start,
+.calendar-page .event-end,
+.calendar-page .event-place,
+.calendar-page .event-info,
+.calendar-page .event-type {
+  min-height: 56px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+.calendar-page .event-info {
+  min-height: 75px;
+  white-space: pre-wrap;
+}
+
+.calendar-page .event-start::before,
+.calendar-page .event-end::before,
+.calendar-page .event-place::before,
+.calendar-page .event-info::before,
+.calendar-page .event-type::before {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.calendar-page .event-start::before { content: "Starts"; }
+.calendar-page .event-end::before { content: "Ends"; }
+.calendar-page .event-place::before { content: "Location"; }
+.calendar-page .event-info::before { content: "Description"; }
+.calendar-page .event-type::before { content: "Type"; }
+
+.calendar-page #editEvent {
+  margin-top: 14px;
+}
+
+.calendar-page :is(button, input, select, textarea, a):focus-visible,
+#calendar .fc-button:focus-visible {
+  outline: 3px solid var(--niner-gold);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@media (max-width: 1080px) {
+  #calendar .fc-header-toolbar .fc-toolbar-chunk:nth-child(2) {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  #calendar .fc-header-toolbar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .calendar-page {
+    padding: 24px 14px 52px;
+  }
+
+  .calendar-page__header {
+    margin-bottom: 22px;
+  }
+
+  .calendar-container {
+    padding: 14px 10px;
+  }
+
+  #calendar .fc-header-toolbar {
+    gap: 12px;
+    padding: 0 4px;
+  }
+
+  #calendar .fc-header-toolbar .fc-toolbar-chunk {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  #calendar .fc-toolbar-title {
+    font-size: 1.3rem;
+  }
+
+  #calendar .fc-button-primary {
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
+
+  /* Keep the date columns readable on narrow screens. */
+  #calendar .fc-view-harness {
+    overflow-x: auto;
+  }
+
+  #calendar .fc-dayGridMonth-view .fc-scrollgrid {
+    min-width: 610px;
+  }
+
+  #calendar .fc-daygrid-day-frame {
+    min-height: 86px;
+  }
+
+  .calendar-page .modal-content,
+  .calendar-page .event-content {
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-page .form-options {
+    justify-content: stretch;
+  }
+
+  .calendar-page .form-options button {
+    flex: 1 1 auto;
+  }
+
+  #calendar .fc-toolbar-chunk:last-child {
+    row-gap: 10px;
+  }
+
+  #calendar .fc-addEventButton-button,
+  #calendar .fc-importCalendarButton-button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-page *,
+  .calendar-page *::before,
+  .calendar-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

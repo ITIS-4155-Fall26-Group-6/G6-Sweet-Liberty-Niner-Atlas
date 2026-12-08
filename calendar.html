@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Niner Atlas - Calendar</title>
+
+    <!-- Load saved theme before page renders -->
+    <script>
+        (() => {
+            const savedTheme =
+                localStorage.getItem("niner-atlas-theme");
+
+            const systemTheme =
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || systemTheme
+            );
+        })();
+    </script>
+
+    <!-- importing the calendar via CDN-->
+    <!-- temp hosting via cdn / self host in project later to prevent browser tracking errors -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/main.min.css" rel="stylesheet"> -->
+
+    <!-- Global theme -->
+    <link rel="stylesheet" href="css/themes.css">
+
+    <!-- Calendar styles -->
+    <link rel="stylesheet" href="css/calendar.css">
+
+    <!-- Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <t-header></t-header>
+
+    <main class="calendar-page">
+        <section class="calendar-container" aria-label="Calendar and event management">
+            <div id="calendar"></div>
+            <dialog id="myModal">
+                <div class="modal-content">
+                    <h2 id="formTitle">Create Event</h2>
+
+                    <form id="eventForm">
+                        <label for="name">Title: </label>
+                        <input type="text" id="name" name="name" maxlength="50" required />
+
+                        <label for="start">Starts: </label>
+                        <input type="datetime-local" id="start" name="start" required />
+
+                        <label for="end">Ends: </label>
+                        <input type="datetime-local" id="end" name="end"/>
+
+                        <label for="info">Description: </label>
+                        <textarea id="info" name="info" maxlength="255"></textarea>
+
+                        <label for="place">Location: </label>
+                        <input type="text" id="place" name="place" maxlength="50" />
+
+                        <label for="type">Type: </label>
+                        <select id="type" name="type" required>
+                            <option value="Event">Event</option>
+                            <option value="Course">Course</option>
+                            <option value="Assignment">Assignment</option>
+                        </select>
+
+                        <div class="form-options">
+                            <button type="submit" id="submit" class="submitBtn">Save Event</button>
+                            <button type="button" id="cancelForm" class="cancelBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </dialog>
+
+            <dialog id="importCalendarModal">
+                <div class="modal-content">
+                    <h2>Import Canvas Calendar</h2>
+                    <p>In Canvas, copy the Calendar Feed URL from the Calendar page and paste it here.</p>
+                    <form id="importCalendarForm">
+                        <label for="calendarFeedUrl">Calendar Feed URL:</label>
+                        <input type="url" id="calendarFeedUrl" name="url" required
+                            placeholder="https://canvas.example.edu/feeds/calendars/..." />
+                        <p id="importCalendarStatus" role="status" aria-live="polite"></p>
+                        <div class="form-options">
+                            <button type="submit" class="submitBtn">Import &amp; Sync</button>
+                            <button type="button" id="unsyncCalendarFeeds" class="cancelBtn">Unsync Feeds</button>
+                            <button type="button" id="cancelCalendarImport" class="cancelBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </dialog>
+
+            <!-- add classes for better uniform styling -->
+            <dialog id="eventModal">
+                <div class="event-content">
+                    <button type="button" id="closeWindow">X</button>
+                    <div id="spacer"></div>
+                    <h3 class="event-title" id="eventTitle"></h3>
+                    <p class="event-start" id="eventStart"></p>
+                    <p class="event-end" id="eventEnd"></p>
+                    <p class="event-place" id="eventPlace"></p>
+                    <p class="event-info" id="eventInfo"></p>
+                    <p class="event-type" id="eventType"></p>
+                    <button type="button" id="editEvent">Edit Event</button>
+                    <button type="button" id="deleteEvent">Delete Event</button>
+
+                </div>
+            </dialog>
+
+        </section>
+    </main>
+
+
+    <!-- Shared header -->
+    <script src="js/auth.js"></script>
+    <script src="js/t-header.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/calendar.js"></script>
+
+</body>
+
+</html>

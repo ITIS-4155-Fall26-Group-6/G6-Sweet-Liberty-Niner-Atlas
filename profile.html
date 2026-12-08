@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Niner Atlas - Profile</title>
+
+    <!-- Load saved theme before page renders -->
+    <script>
+        (() => {
+
+            const savedTheme =
+                localStorage.getItem("niner-atlas-theme");
+
+            const systemTheme =
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || systemTheme
+            );
+
+        })();
+    </script>
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="css/themes.css">
+
+    <!-- Profile Styles -->
+    <link rel="stylesheet" href="css/profile.css">
+
+    <!-- Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <!-- Shared Navigation -->
+    <t-header></t-header>
+
+    <main class="profile-page">
+        <section class="profile-card" aria-labelledby="profile-title">
+            <aside class="profile-card__identity">
+                <div class="profile-avatar">
+                    <img id="profile-photo" alt="" hidden>
+                    <span id="profile-initial" aria-hidden="true">?</span>
+                </div>
+            </aside>
+
+            <div class="profile-card__content">
+                <header class="profile-card__header">
+                    <p class="profile-card__eyebrow">Your account</p>
+                    <h1 id="profile-title">Profile</h1>
+                    <p>Review your Niner Atlas account information.</p>
+                </header>
+
+                <div class="profile-loading" id="profile-loading" role="status">
+                    <span class="profile-loader" aria-hidden="true"></span>
+                    <span>Loading profile&hellip;</span>
+                </div>
+
+                <dl class="profile-details" id="profile-details" hidden>
+                    <div class="profile-detail">
+                        <dt>Username</dt>
+                        <dd id="username">&mdash;</dd>
+                    </div>
+                    <div class="profile-detail">
+                        <dt>Email address</dt>
+                        <dd id="email">&mdash;</dd>
+                    </div>
+                </dl>
+
+                <div class="profile-error" id="profile-error" role="alert" hidden>
+                    Your profile could not be loaded. Please try again later.
+                </div>
+
+                <footer class="profile-card__footer">
+                    <p>Signed in on this browser</p>
+                    <button class="profile-signout" id="profile-signout" type="button">Sign out</button>
+                    <button id="downloadCsvBtn" class="profile-button profile-button--secondary"
+                        data-table="calendar_objects">Download CSV</button>
+                    <p id="csvStatus"></p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Shared Header Component -->
+    <script src="js/t-header.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

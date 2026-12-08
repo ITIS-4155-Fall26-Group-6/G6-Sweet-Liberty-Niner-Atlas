@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Niner Atlas</title>
+
+    <!-- Load saved theme before page renders -->
+    <script>
+        (() => {
+
+            const savedTheme =
+                localStorage.getItem("niner-atlas-theme");
+
+            const systemTheme =
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme || systemTheme
+            );
+
+        })();
+    </script>
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="css/themes.css">
+
+    <!-- Index Page Styles -->
+    <link rel="stylesheet" href="css/index.css">
+
+    <!-- Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <!-- Shared Navigation -->
+    <t-header></t-header>
+
+    <main>
+
+        <section class="landing" aria-labelledby="landing-title">
+
+            <div class="landing-carousel" aria-hidden="true">
+                <img id="landing-image-a" class="landing-image is-active"
+                    src="images/landing-page/landing-background-1.avif" alt="">
+                <img id="landing-image-b" class="landing-image"
+                    src="images/landing-page/Campus-Beauty_FALL-Leaves_2502_2958_ah.jpg" alt="">
+            </div>
+
+            <div class="landing-content">
+
+                <h1 class="title" id="landing-title">
+
+                    <span class="title-highlight">
+                        Niner
+                    </span>
+
+                    Atlas
+
+                </h1>
+
+
+                <p class="subtitle">
+                    Calendar - Campus Events - Helpful Resources
+                </p>
+
+
+                <a href="signup.html" class="btn-join">
+
+                    Join Now
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="faq-section" aria-labelledby="faq-heading">
+
+            <div class="faq-container">
+
+                <header class="faq-header">
+                    <p class="faq-eyebrow">Why Niner Atlas?</p>
+                    <h2 class="faq-heading" id="faq-heading">Your campus life, organized</h2>
+                    <p class="faq-intro">
+                        Find events, manage your schedule, and connect with helpful UNC Charlotte
+                        resources from one student-focused service.
+                    </p>
+                </header>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary class="faq-question">What is Niner Atlas?</summary>
+                        <p class="faq-answer">
+                            Niner Atlas is a central place for UNC Charlotte students to manage a
+                            personal calendar, discover campus events, and find university support
+                            resources without searching across multiple sites.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">How does Niner Atlas help me stay organized?</summary>
+                        <p class="faq-answer">
+                            Your personal calendar keeps courses, assignments, and other events
+                            together. You can create, review, update, and delete calendar entries
+                            with useful details such as dates, locations, and notes.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">How can I discover campus events?</summary>
+                        <p class="faq-answer">
+                            Browse current UNC Charlotte events, filter them by experience or event
+                            type, read their descriptions, and hide events that are not relevant to
+                            you. When something interests you, add it directly to your calendar.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Where can I find student support resources?</summary>
+                        <p class="faq-answer">
+                            Niner Atlas gathers links to services for writing support, health,
+                            counseling, finances, basic needs, student affairs, and more, making it
+                            easier to find the right help during your college journey.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Why should I create an account?</summary>
+                        <p class="faq-answer">
+                            An account gives you access to your own calendar so you can build and
+                            maintain a schedule around your classes, assignments, personal plans,
+                            and the campus events you choose to add.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">Who created Niner Atlas?</summary>
+                        <p class="faq-answer">
+                            Niner Atlas was created by a team of five developers: <br>
+                            - Eric Carter-Barkman, <a class="contact-link" href="https://github.com/621Matt"
+                                target="_blank">GitHub</a><br>
+                            - Aiden Weyandt, <a class="contact-link" href="https://github.com/aweyandt"
+                                target="_blank">GitHub</a> <br>
+                            - Christian Bego, <a class="contact-link" href="https://github.com/chr1s0x1"
+                                target="_blank">GitHub</a> <br>
+                            - Angel V. Nolasco, <a class="contact-link" href="https://github.com/avillarn-cmyk"
+                                target="_blank">GitHub</a><br>
+                            - Ashley Lowrey, <a class="contact-link" href="https://github.com/ALowrey21"
+                                target="_blank">GitHub</a><br>
+                            <br>
+                            Credits:
+                            All icons used are from <a class="contact-link" href="https://www.flaticon.com/"
+                                target="_blank">Flaticon</a>
+                        </p>
+                    </details>
+
+                </div>
+
+                <div class="faq-cta">
+                    <h3>Ready to organize your Niner experience?</h3>
+                    <p>Create your account and start building your personal campus calendar.</p>
+                    <a class="faq-cta-link" href="signup.html">Join Niner Atlas</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Shared Header Component -->
+    <script src="js/t-header.js"></script>
+    <script src="js/landing-carousel.js"></script>
+
+    <script>
+        (() => {
+            const faqSection = document.querySelector(".faq-section");
+            const faqHeader = document.querySelector(".faq-header");
+            const faqItems = [...document.querySelectorAll(".faq-item")];
+            const faqCta = document.querySelector(".faq-cta");
+            const joinButton = document.querySelector(".faq-cta-link");
+
+            if (!faqSection || !faqHeader || !faqCta || !joinButton) return;
+
+            faqSection.classList.add("is-enhanced");
+
+            if (!("IntersectionObserver" in window)) {
+                faqHeader.classList.add("is-visible");
+                faqItems.forEach((item) => {
+                    item.classList.add("is-visible");
+                    item.open = true;
+                });
+                faqCta.classList.add("is-visible");
+                joinButton.classList.add("is-pulsing");
+                return;
+            }
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.35,
+                rootMargin: "0px 0px -12% 0px"
+            });
+
+            revealObserver.observe(faqHeader);
+            faqItems.forEach((item) => revealObserver.observe(item));
+            revealObserver.observe(faqCta);
+
+            const pulseObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    joinButton.classList.toggle("is-pulsing", entry.isIntersecting);
+                });
+            }, {
+                threshold: 0.6
+            });
+
+            pulseObserver.observe(faqCta);
+        })();
+    </script>
+
+</body>
+
+</html>
